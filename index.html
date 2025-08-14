@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Сильна Земля</title>
+    <!-- Підключення файлу стилів -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- Обгортка для центрування та масштабування -->
+<div id="game-wrapper">
+    <!-- Основна структура гри -->
+    <div id="game-container">
+        <div id="top-panel">
+            <div id="gold-counter">Ресурси: 30 ⚡</div>
+            <div id="base-hp-container">
+                <div id="base-hp-bar"></div>
+                <div id="base-hp-text">100 / 100</div>
+            </div>
+            <div id="enemy-counter">Загарбники: 0</div>
+            <div id="wave-info-container">
+                <div id="wave-timer">Хвиля почнеться за: 15.0с</div>
+                <button id="start-wave-btn" class="hidden">Почати хвилю! (▶)</button>
+            </div>
+        </div>
+
+        <canvas id="gameCanvas" width="1000" height="600"></canvas>
+
+        <div id="bottom-panel">
+            <div class="controls-left">
+                <button id="build-turret-btn">Установка (11⚡)</button>
+                <button id="build-trap-btn">Чорнозем (6⚡)</button>
+                <button id="remove-btn">Видалити</button>
+            </div>
+            <div class="controls-right">
+                <button id="pause-btn">Пауза</button>
+                <button id="restart-btn">Рестарт</button>
+                <button id="fullscreen-btn">⛶</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Модальні вікна для різних станів гри -->
+<div id="modal-backdrop" class="hidden">
+    <div id="splash-screen" class="modal"></div>
+    <div id="rules-screen" class="modal hidden">
+        <h2 id="rules-title"></h2>
+        <p id="rules-p1"></p> <p id="rules-p2"></p> <p id="rules-p3"></p> <p id="rules-p4"></p>
+        <button id="close-rules-btn">Зрозуміло!</button>
+    </div>
+    <div id="play-screen" class="modal hidden">
+        <button id="play-btn">▶ Play</button>
+    </div>
+    <!-- MODIFIED: Оновлена структура модального вікна підсумків -->
+    <div id="wave-summary-screen" class="modal hidden">
+        <button id="close-wave-summary-btn" class="close-btn">✖</button>
+        <h2 id="wave-summary-title"></h2>
+        <div class="summary-stats">
+            <p id="summary-time"></p>
+            <p id="summary-kills"></p>
+            <p id="summary-leaks"></p>
+            <p id="summary-bonus"></p> <!-- NEW: Елемент для бонусу -->
+        </div>
+        <div class="summary-records">
+            <h3>🏆 Найкращий час для цієї хвилі:</h3>
+            <ol id="summary-records-list"></ol>
+        </div>
+    </div>
+    <div id="game-over-screen" class="modal hidden">
+        <h2>Гру завершено</h2>
+        <p id="final-waves"></p> <p id="final-kills"></p> <p id="final-time"></p>
+        <p id="final-gold-earned"></p> <p id="final-gold-spent"></p>
+        <button id="restart-game-over-btn">Спробувати знову</button>
+    </div>
+</div>
+
+<!-- Підключення головного скрипту як модуля -->
+<script type="module" src="main.js"></script>
+</body>
+</html>
